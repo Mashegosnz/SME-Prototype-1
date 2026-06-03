@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>11 SME OS — Inner Screens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono&display=swap" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/dist/tabler-icons.min.css" />
+<style>
+  :root {
+    --gold: #d4aa54;
+    --gold-hover: #c49a42;
+    --black: #111111;
+    --white: #ffffff;
+    --bg: #f5f4f1;
+    --surface: #ffffff;
+    --border: rgba(0,0,0,0.1);
+    --border-med: rgba(0,0,0,0.18);
+    --text: #1a1a1a;
+    --text-muted: #6b6b6b;
+    --text-faint: #9a9a9a;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── LAYOUT ── */
+  .shell { display: flex; height: 100vh; overflow: hidden; }
+
+  /* Sidebar */
+  .sidebar {
+    width: 210px; min-width: 210px;
+    background: var(--black);
+    display: flex; flex-direction: column;
+  }
+  .logo-area {
+    padding: 20px 18px 16px;
+    border-bottom: 0.5px solid rgba(255,255,255,0.08);
+  }
+  .logo-name { font-size: 13px; font-weight: 600; color: var(--gold); letter-spacing: 0.03em; }
+  .logo-tag  { font-size: 9px;  color: rgba(255,255,255,0.28); margin-top: 3px; letter-spacing: 0.12em; }
+  .nav { flex: 1; padding: 10px 0; overflow-y: auto; }
+  .nav-section {
+    padding: 14px 18px 4px;
+    font-size: 9px; color: rgba(255,255,255,0.22);
+    text-transform: uppercase; letter-spacing: 0.12em;
+  }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 18px;
+    font-size: 13px; color: rgba(255,255,255,0.52);
+    cursor: pointer;
+    border-left: 2px solid transparent;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.85); }
+  .nav-item.active { background: rgba(212,170,84,0.13); color: var(--gold); border-left-color: var(--gold); }
+  .nav-item i { font-size: 16px; }
+  .user-area {
+    padding: 14px 18px;
+    border-top: 0.5px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .user-av {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--gold); color: var(--black);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600; flex-shrink: 0;
+  }
+  .user-name { font-size: 12px; color: rgba(255,255,255,0.6); }
+  .user-role { font-size: 10px; color: rgba(255,255,255,0.28); }
+
+  /* Main area */
+  .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+  /* Topbar + tabs */
+  .topbar {
+    background: var(--surface);
+    border-bottom: 0.5px solid var(--border);
+    padding: 0 24px;
+    height: 52px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .page-title { font-size: 15px; font-weight: 500; }
+  .topbar-right { display: flex; align-items: center; gap: 12px; }
+  .tabs {
+    background: var(--surface);
+    border-bottom: 0.5px solid var(--border);
+    padding: 0 24px;
+    display: flex; gap: 0; flex-shrink: 0;
+  }
+  .tab {
+    padding: 11px 20px;
+    font-size: 13px; color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -0.5px;
+    transition: color 0.15s;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--gold); border-bottom-color: var(--gold); font-weight: 500; }
+
+  /* Content */
+  .content { flex: 1; overflow-y: auto; padding: 24px; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ── SHARED COMPONENTS ── */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 0.5px solid var(--border);
+  }
+  .card-head {
+    padding: 15px 20px;
+    border-bottom: 0.5px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .card-title { font-size: 13px; font-weight: 500; }
+  .card-body  { padding: 20px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px;
+    border: 0.5px solid var(--border-med);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    font-size: 12px; font-family: inherit; cursor: pointer; color: var(--text);
+    transition: background 0.15s;
+  }
+  .btn:hover { background: var(--bg); }
+  .btn-gold { background: var(--gold); color: var(--black); border-color: var(--gold); font-weight: 500; }
+  .btn-gold:hover { background: var(--gold-hover); border-color: var(--gold-hover); }
+  .btn-sm { padding: 4px 10px; font-size: 11px; }
+  .btn-danger { color: #a32d2d; border-color: #f09595; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 8px; border-radius: 20px;
+    font-size: 11px; font-weight: 500;
+  }
+  .pill-done { background: #EAF3DE; color: #3B6D11; }
+  .pill-prog { background: #E6F1FB; color: #185FA5; }
+  .pill-pend { background: #FAEEDA; color: #854F0B; }
+  .pill-hold { background: #f1efe8; color: #5f5e5a; }
+  .pill-dot  { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+  .lbl { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+  .val { font-size: 13px; color: var(--text); }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .doc-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 20px;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .doc-row:last-child { border-bottom: none; }
+  .doc-name { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+  .doc-ok   { font-size: 10px; padding: 2px 8px; border-radius: 20px; background: #EAF3DE; color: #3B6D11; }
+  .doc-miss { font-size: 10px; padding: 2px 8px; border-radius: 20px; background: #FCEBEB; color: #A32D2D; }
+  .info-link { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; cursor: pointer; }
+  .info-link:hover { color: var(--gold); }
+
+  /* ── SCREEN 1: JOB DETAIL ── */
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--text-muted); cursor: pointer; margin-bottom: 14px;
+  }
+  .back-link:hover { color: var(--gold); }
+  .job-hero {
+    display: flex; align-items: flex-start;
+    justify-content: space-between; margin-bottom: 20px;
+  }
+  .job-title-text { font-size: 22px; font-weight: 500; }
+  .job-meta {
+    display: flex; gap: 18px; flex-wrap: wrap;
+    font-size: 12px; color: var(--text-muted); margin-top: 5px;
+  }
+  .job-meta span { display: flex; align-items: center; gap: 5px; }
+  .job-layout { display: grid; grid-template-columns: 1fr 290px; gap: 18px; }
+  .progress-track { height: 5px; background: var(--bg); border-radius: 3px; margin: 10px 20px 0; }
+  .progress-fill  { height: 5px; border-radius: 3px; background: var(--gold); transition: width 0.3s; }
+  .steps-list { margin-top: 6px; }
+  .step-row {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 13px 20px;
+    border-bottom: 0.5px solid var(--border);
+    cursor: pointer;
+    transition: background 0.1s;
+  }
+  .step-row:last-child { border-bottom: none; }
+  .step-row:hover { background: var(--bg); }
+  .step-check {
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 1.5px solid var(--border-med);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px; transition: all 0.15s;
+  }
+  .step-check.done { background: var(--gold); border-color: var(--gold); color: var(--black); }
+  .step-lbl       { font-size: 13px; flex: 1; }
+  .step-lbl.done  { text-decoration: line-through; color: var(--text-muted); }
+  .step-date      { font-size: 10px; color: var(--text-faint); margin-top: 2px; }
+  .step-num       { font-size: 11px; color: var(--text-faint); min-width: 28px; text-align: right; }
+  .notes-area textarea {
+    width: 100%; min-height: 90px;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px; font-family: inherit;
+    font-size: 13px; color: var(--text);
+    background: var(--bg); resize: vertical;
+  }
+  .notes-area textarea:focus { outline: none; border-color: var(--gold); }
+  .wa-msg {
+    background: var(--bg); border-radius: var(--radius-sm);
+    padding: 12px; font-size: 12px;
+    color: var(--text-muted); font-style: italic; margin-bottom: 12px;
+    line-height: 1.6;
+  }
+  .wa-btn {
+    display: flex; align-items: center; gap: 8px;
+    padding: 9px 14px;
+    background: #EAF3DE; color: #3B6D11;
+    border: 0.5px solid #C0DD97; border-radius: var(--radius-sm);
+    font-size: 12px; font-weight: 500; cursor: pointer;
+    transition: background 0.15s; font-family: inherit;
+  }
+  .wa-btn:hover { background: #C0DD97; }
+
+  /* ── SCREEN 2: CLIENT PROFILE ── */
+  .client-hero {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 20px;
+  }
+  .client-av {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--gold); color: var(--black);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 600; flex-shrink: 0;
+  }
+  .client-name-text { font-size: 20px; font-weight: 500; }
+  .client-sub  { font-size: 13px; color: var(--text-muted); margin-top: 3px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .retainer-hero { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; }
+  .tier-big { font-size: 24px; font-weight: 600; color: var(--gold); }
+  .tier-sub  { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+  .job-hist-row {
+    padding: 10px 20px;
+    border-bottom: 0.5px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .job-hist-row:last-child { border-bottom: none; }
+  .hist-title { font-size: 12px; font-weight: 500; }
+  .hist-date  { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  /* ── SCREEN 3: DOCUMENT GENERATOR ── */
+  .docgen-layout { display: grid; grid-template-columns: 260px 1fr; gap: 18px; }
+  .tmpl-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 0.5px solid var(--border);
+    cursor: pointer;
+    border-left: 2px solid transparent;
+    transition: background 0.1s;
+  }
+  .tmpl-row:last-child { border-bottom: none; }
+  .tmpl-row:hover { background: var(--bg); }
+  .tmpl-row.active {
+    background: rgba(212,170,84,0.08);
+    border-left-color: var(--gold);
+  }
+  .tmpl-icon {
+    width: 34px; height: 34px; flex-shrink: 0;
+    background: var(--bg); border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; color: var(--text-muted);
+  }
+  .tmpl-name { font-size: 13px; }
+  .tmpl-cat  { font-size: 10px; color: var(--text-muted); margin-top: 1px; }
+  .form-field { margin-bottom: 14px; }
+  .form-label { font-size: 11px; color: var(--text-muted); margin-bottom: 5px; font-weight: 500; }
+  .form-input {
+    width: 100%;
+    border: 0.5px solid var(--border-med);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    font-size: 13px; font-family: inherit; color: var(--text);
+    background: var(--surface);
+    transition: border-color 0.15s;
+  }
+  .form-input:focus { outline: none; border-color: var(--gold); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .preview-box {
+    background: var(--bg);
+    border: 0.5px dashed var(--border-med);
+    border-radius: var(--radius-sm);
+    padding: 20px; font-family: 'DM Mono', monospace;
+    font-size: 12px; color: var(--text-muted);
+    white-space: pre; line-height: 1.7;
+    min-height: 220px; overflow-x: auto;
+  }
+  .gen-actions { display: flex; gap: 10px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ── SIDEBAR ── -->
+  <div class="sidebar">
+    <div class="logo-area">
+      <div class="logo-name">11 SME SUPPORT</div>
+      <div class="logo-tag">START · COMPLY · OPERATE · GROW</div>
+    </div>
+    <div class="nav">
+      <div class="nav-item"><i class="ti ti-layout-dashboard"></i> Dashboard</div>
+      <div class="nav-section">Operations</div>
+      <div class="nav-item"><i class="ti ti-users"></i> Clients</div>
+      <div class="nav-item active"><i class="ti ti-briefcase"></i> Jobs</div>
+      <div class="nav-item"><i class="ti ti-file-text"></i> Documents</div>
+      <div class="nav-item"><i class="ti ti-refresh"></i> Retainers</div>
+      <div class="nav-section">Compliance</div>
+      <div class="nav-item"><i class="ti ti-calendar"></i> Calendar</div>
+      <div class="nav-item"><i class="ti ti-certificate"></i> Tenders</div>
+      <div class="nav-section">Admin</div>
+      <div class="nav-item"><i class="ti ti-chart-bar"></i> Reports</div>
+      <div class="nav-item"><i class="ti ti-settings"></i> Settings</div>
+    </div>
+    <div class="user-area">
+      <div class="user-av">RF</div>
+      <div>
+        <div class="user-name">Richard F.</div>
+        <div class="user-role">Admin</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MAIN ── -->
+  <div class="main">
+    <div class="topbar">
+      <div class="page-title">11 SME Operating System</div>
+      <div class="topbar-right">
+        <button class="btn"><i class="ti ti-bell"></i></button>
+        <button class="btn btn-gold"><i class="ti ti-plus"></i> New Client</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" onclick="showTab('jobs')">Job Detail — Step Wizard</div>
+      <div class="tab" onclick="showTab('client')">Client Profile</div>
+      <div class="tab" onclick="showTab('docgen')">Document Generator</div>
+    </div>
+
+    <div class="content">
+
+      <!-- ════════════════════════════════
+           SCREEN 1 — JOB DETAIL
+           ════════════════════════════════ -->
+      <div class="screen active" id="screen-jobs">
+        <div class="back-link"><i class="ti ti-arrow-left"></i> Back to Jobs</div>
+        <div class="job-hero">
+          <div>
+            <div class="job-title-text">Pty Registration</div>
+            <div class="job-meta">
+              <span><i class="ti ti-user"></i> Ndlovu Trading CC</span>
+              <span><i class="ti ti-calendar"></i> Due: 10 Jun 2026</span>
+              <span><i class="ti ti-user-circle"></i> Lerato M.</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-sm"><i class="ti ti-edit"></i> Edit</button>
+            <button class="btn btn-sm btn-gold"><i class="ti ti-check"></i> Mark Complete</button>
+          </div>
+        </div>
+
+        <div class="job-layout">
+          <!-- LEFT: steps + notes -->
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Job Steps</div>
+                <div style="font-size:12px;color:var(--text-muted)" id="step-counter">3 of 5 done</div>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="progress-fill" style="width:60%"></div>
+              </div>
+              <div class="steps-list" id="steps-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><div class="card-title">Internal Notes</div></div>
+              <div class="card-body">
+                <div class="notes-area">
+                  <textarea>Client provided all docs. Waiting on CIPC name reservation confirmation — ref #NR20260529.</textarea>
+                </div>
+                <div style="text-align:right;margin-top:10px">
+                  <button class="btn btn-sm btn-gold"><i class="ti ti-device-floppy"></i> Save Notes</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: client info + WA + docs -->
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div class="card">
+              <div class="card-head"><div class="card-title">Client Info</div></div>
+              <div class="card-body">
+                <div class="two-col">
+                  <div><div class="lbl">Company</div><div class="val">Ndlovu Trading CC</div></div>
+                  <div><div class="lbl">Contact</div><div class="val">Siphamandla Ndlovu</div></div>
+                  <div><div class="lbl">WhatsApp</div><div class="val" style="color:#185FA5">+27 82 345 6789</div></div>
+                  <div><div class="lbl">Source</div><div class="val">Walk-in</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><div class="card-title">WhatsApp Update</div></div>
+              <div class="card-body">
+                <div class="wa-msg">
+                  "Hi Siphamandla, your Pty registration is in progress — we've submitted to CIPC and are awaiting confirmation. We'll update you within 3–5 business days. — 11 SME Support"
+                </div>
+                <button class="wa-btn" onclick="copyWA()">
+                  <i class="ti ti-brand-whatsapp" style="font-size:16px"></i>
+                  <span id="wa-label">Copy Message to Clipboard</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Documents</div>
+                <button class="btn btn-sm"><i class="ti ti-upload"></i> Upload</button>
+              </div>
+              <div>
+                <div class="doc-row">
+                  <div class="doc-name"><i class="ti ti-id" style="font-size:15px;color:var(--text-muted)"></i> ID Copy</div>
+                  <span class="doc-ok">Received</span>
+                </div>
+                <div class="doc-row">
+                  <div class="doc-name"><i class="ti ti-home" style="font-size:15px;color:var(--text-muted)"></i> Proof of Address</div>
+                  <span class="doc-ok">Received</span>
+                </div>
+                <div class="doc-row">
+                  <div class="doc-name"><i class="ti ti-file-unknown" style="font-size:15px;color:var(--text-muted)"></i> Name Preferences</div>
+                  <span class="doc-miss">Missing</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /screen-jobs -->
+
+
+      <!-- ════════════════════════════════
+           SCREEN 2 — CLIENT PROFILE
+           ════════════════════════════════ -->
+      <div class="screen" id="screen-client">
+        <div class="client-hero">
+          <div class="client-av">ZB</div>
+          <div>
+            <div class="client-name-text">Zulu Builders (Pty) Ltd</div>
+            <div class="client-sub">Construction · Added 1 Jan 2026 · <span style="color:var(--gold);font-weight:500">SCALE retainer</span></div>
+          </div>
+          <div style="margin-left:auto;display:flex;gap:8px">
+            <button class="btn btn-sm"><i class="ti ti-edit"></i> Edit</button>
+            <button class="btn btn-sm btn-gold"><i class="ti ti-plus"></i> New Job</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Contact card -->
+          <div class="card">
+            <div class="card-head"><div class="card-title">Contact Details</div></div>
+            <div class="card-body">
+              <div class="two-col">
+                <div><div class="lbl">Director</div><div class="val">Bongani Zulu</div></div>
+                <div><div class="lbl">WhatsApp</div><div class="val" style="color:#185FA5">+27 71 234 5678</div></div>
+                <div><div class="lbl">Email</div><div class="val" style="color:#185FA5">bongani@zulubuilders.co.za</div></div>
+                <div><div class="lbl">Source</div><div class="val">Referral</div></div>
+                <div><div class="lbl">Reg. Number</div><div class="val">2023/456789/07</div></div>
+                <div><div class="lbl">Total Spent</div><div class="val" style="font-weight:600">R12,400</div></div>
+              </div>
+            </div>
+          </div>
+          <!-- Retainer card -->
+          <div class="card">
+            <div class="card-head"><div class="card-title">Retainer</div></div>
+            <div class="retainer-hero">
+              <div>
+                <div class="tier-big">SCALE</div>
+                <div class="tier-sub">Active — auto-renews 1 Jul 2026</div>
+                <div style="margin-top:14px;display:flex;gap:8px">
+                  <button class="btn btn-sm">Extend</button>
+                  <button class="btn btn-sm btn-danger">Cancel</button>
+                </div>
+              </div>
+              <div style="text-align:right">
+                <div class="lbl">Monthly value</div>
+                <div style="font-size:22px;font-weight:500">R1,800</div>
+                <div class="lbl" style="margin-top:10px">Status</div>
+                <span class="pill pill-done" style="margin-top:4px"><span class="pill-dot"></span> Active</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Document vault -->
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Document Vault</div>
+              <button class="btn btn-sm"><i class="ti ti-upload"></i> Upload</button>
+            </div>
+            <div>
+              <div class="doc-row">
+                <div class="doc-name"><i class="ti ti-id" style="font-size:15px;color:var(--text-muted)"></i> ID Copy</div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <span class="doc-ok">Received</span>
+                  <button class="btn btn-sm"><i class="ti ti-download"></i></button>
+                </div>
+              </div>
+              <div class="doc-row">
+                <div class="doc-name"><i class="ti ti-building" style="font-size:15px;color:var(--text-muted)"></i> CIPC Certificate</div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <span class="doc-ok">Received</span>
+                  <button class="btn btn-sm"><i class="ti ti-download"></i></button>
+                </div>
+              </div>
+              <div class="doc-row">
+                <div class="doc-name"><i class="ti ti-certificate" style="font-size:15px;color:var(--text-muted)"></i> CIDB Certificate</div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <span class="doc-ok">Received</span>
+                  <button class="btn btn-sm"><i class="ti ti-download"></i></button>
+                </div>
+              </div>
+              <div class="doc-row">
+                <div class="doc-name"><i class="ti ti-file-unknown" style="font-size:15px;color:var(--text-muted)"></i> Tax Clearance PIN</div>
+                <span class="doc-miss">Missing</span>
+              </div>
+              <div class="doc-row">
+                <div class="doc-name"><i class="ti ti-file-unknown" style="font-size:15px;color:var(--text-muted)"></i> B-BBEE Affidavit</div>
+                <span class="doc-miss">Missing</span>
+              </div>
+            </div>
+          </div>
+          <!-- Job history -->
+          <div class="card">
+            <div class="card-head"><div class="card-title">Job History</div></div>
+            <div>
+              <div class="job-hist-row">
+                <div>
+                  <div class="hist-title">CIDB Grading Application</div>
+                  <div class="hist-date">Started 15 May 2026</div>
+                </div>
+                <span class="pill pill-prog"><span class="pill-dot"></span> In Progress</span>
+              </div>
+              <div class="job-hist-row">
+                <div>
+                  <div class="hist-title">Pty Registration</div>
+                  <div class="hist-date">Completed 2 Feb 2026</div>
+                </div>
+                <span class="pill pill-done"><span class="pill-dot"></span> Completed</span>
+              </div>
+              <div class="job-hist-row">
+                <div>
+                  <div class="hist-title">CSD Registration</div>
+                  <div class="hist-date">Completed 10 Feb 2026</div>
+                </div>
+                <span class="pill pill-done"><span class="pill-dot"></span> Completed</span>
+              </div>
+              <div class="job-hist-row">
+                <div>
+                  <div class="hist-title">Tender Compliance Pack</div>
+                  <div class="hist-date">Completed 1 Mar 2026</div>
+                </div>
+                <span class="pill pill-done"><span class="pill-dot"></span> Completed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /screen-client -->
+
+
+      <!-- ════════════════════════════════
+           SCREEN 3 — DOCUMENT GENERATOR
+           ════════════════════════════════ -->
+      <div class="screen" id="screen-docgen">
+        <div class="docgen-layout">
+          <!-- Template list -->
+          <div class="card" style="align-self:start">
+            <div class="card-head"><div class="card-title">Templates</div></div>
+            <div>
+              <div class="tmpl-row active" onclick="selectTemplate(this,'bbbee')">
+                <div class="tmpl-icon"><i class="ti ti-file-certificate"></i></div>
+                <div><div class="tmpl-name">B-BBEE Affidavit</div><div class="tmpl-cat">Compliance</div></div>
+              </div>
+              <div class="tmpl-row" onclick="selectTemplate(this,'profile')">
+                <div class="tmpl-icon"><i class="ti ti-building"></i></div>
+                <div><div class="tmpl-name">Company Profile</div><div class="tmpl-cat">Startup</div></div>
+              </div>
+              <div class="tmpl-row" onclick="selectTemplate(this,'coida')">
+                <div class="tmpl-icon"><i class="ti ti-shield-check"></i></div>
+                <div><div class="tmpl-name">COIDA Cover Letter</div><div class="tmpl-cat">Compliance</div></div>
+              </div>
+              <div class="tmpl-row" onclick="selectTemplate(this,'tender')">
+                <div class="tmpl-icon"><i class="ti ti-clipboard-list"></i></div>
+                <div><div class="tmpl-name">Tender Cover Letter</div><div class="tmpl-cat">Tenders</div></div>
+              </div>
+              <div class="tmpl-row" onclick="selectTemplate(this,'jv')">
+                <div class="tmpl-icon"><i class="ti ti-users"></i></div>
+                <div><div class="tmpl-name">JV Agreement</div><div class="tmpl-cat">Tenders</div></div>
+              </div>
+              <div class="tmpl-row" onclick="selectTemplate(this,'good')">
+                <div class="tmpl-icon"><i class="ti ti-star"></i></div>
+                <div><div class="tmpl-name">Letter of Good Standing</div><div class="tmpl-cat">Compliance</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form + preview -->
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title" id="gen-title">B-BBEE Affidavit</div>
+                  <div style="font-size:11px;color:var(--text-muted);margin-top:2px">Fill in the fields — PDF generates instantly</div>
+                </div>
+                <select class="form-input" style="width:auto;font-size:12px;padding:5px 10px">
+                  <option>— or load existing client —</option>
+                  <option>Zulu Builders (Pty) Ltd</option>
+                  <option>Ndlovu Trading CC</option>
+                  <option>Dlamini Consulting</option>
+                </select>
+              </div>
+              <div class="card-body">
+                <div class="form-grid" id="gen-form">
+                  <div class="form-field">
+                    <div class="form-label">Full Name (Director)</div>
+                    <input class="form-input" id="f-name" value="Siphamandla Ndlovu" oninput="updatePreview()" />
+                  </div>
+                  <div class="form-field">
+                    <div class="form-label">Company / CC Name</div>
+                    <input class="form-input" id="f-company" value="Ndlovu Trading CC" oninput="updatePreview()" />
+                  </div>
+                  <div class="form-field">
+                    <div class="form-label">ID Number</div>
+                    <input class="form-input" id="f-id" placeholder="8801015000000" oninput="updatePreview()" />
+                  </div>
+                  <div class="form-field">
+                    <div class="form-label">Annual Turnover (R)</div>
+                    <input class="form-input" id="f-turnover" value="4,800,000" oninput="updatePreview()" />
+                  </div>
+                  <div class="form-field">
+                    <div class="form-label">B-BBEE Level</div>
+                    <select class="form-input" id="f-level" onchange="updatePreview()">
+                      <option>Level 1 — EME (≤R10m)</option>
+                      <option>Level 2 — QSE (≤R50m)</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <div class="form-label">Date</div>
+                    <input class="form-input" type="date" id="f-date" value="2026-06-01" oninput="updatePreview()" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Document Preview</div>
+                <span style="font-size:11px;color:var(--text-muted)">Live merge</span>
+              </div>
+              <div class="card-body">
+                <div class="preview-box" id="preview-box"></div>
+                <div class="gen-actions">
+                  <button class="btn btn-gold"><i class="ti ti-file-download"></i> Generate PDF</button>
+                  <button class="btn"><i class="ti ti-device-floppy"></i> Save to Vault</button>
+                  <button class="btn"><i class="ti ti-send"></i> Send to Client</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /screen-docgen -->
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /shell -->
+
+<script>
+  /* ─── STEP WIZARD ─── */
+  const steps = [
+    { label: 'Collect ID copy from client',             done: true,  date: '29 May 2026' },
+    { label: 'Collect proof of address',                done: true,  date: '29 May 2026' },
+    { label: 'Submit name reservation on CIPC',         done: true,  date: '30 May 2026' },
+    { label: 'Await CIPC name approval (3–5 days)',     done: false, date: null },
+    { label: 'Submit Pty registration & pay R175 fee',  done: false, date: null }
+  ];
+
+  function renderSteps() {
+    const doneCount = steps.filter(s => s.done).length;
+    document.getElementById('step-counter').textContent = doneCount + ' of ' + steps.length + ' done';
+    document.getElementById('progress-fill').style.width = Math.round(doneCount / steps.length * 100) + '%';
+    document.getElementById('steps-list').innerHTML = steps.map((s, i) => `
+      <div class="step-row" onclick="toggleStep(${i})">
+        <div class="step-check ${s.done ? 'done' : ''}">
+          ${s.done ? '<i class="ti ti-check" style="font-size:12px"></i>' : ''}
+        </div>
+        <div style="flex:1">
+          <div class="step-lbl ${s.done ? 'done' : ''}">${s.label}</div>
+          ${s.date ? `<div class="step-date">${s.date}</div>` : ''}
+        </div>
+        <div class="step-num">${i + 1}/${steps.length}</div>
+      </div>`).join('');
+  }
+
+  function toggleStep(i) {
+    steps[i].done = !steps[i].done;
+    if (steps[i].done) {
+      const d = new Date();
+      steps[i].date = d.getDate() + ' ' + d.toLocaleString('en-ZA', { month: 'short' }) + ' ' + d.getFullYear();
+    } else {
+      steps[i].date = null;
+    }
+    renderSteps();
+  }
+
+  renderSteps();
+
+  /* ─── WA COPY ─── */
+  function copyWA() {
+    const msg = 'Hi Siphamandla, your Pty registration is in progress — we\'ve submitted to CIPC and are awaiting confirmation. We\'ll update you within 3–5 business days. — 11 SME Support';
+    navigator.clipboard.writeText(msg).then(() => {
+      const lbl = document.getElementById('wa-label');
+      lbl.textContent = 'Copied!';
+      setTimeout(() => lbl.textContent = 'Copy Message to Clipboard', 2000);
+    });
+  }
+
+  /* ─── TABS ─── */
+  function showTab(t) {
+    document.querySelectorAll('.tab').forEach((el, i) => {
+      el.classList.toggle('active', ['jobs', 'client', 'docgen'][i] === t);
+    });
+    document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+    document.getElementById('screen-' + t).classList.add('active');
+  }
+
+  /* ─── TEMPLATE SELECT ─── */
+  function selectTemplate(el, type) {
+    document.querySelectorAll('.tmpl-row').forEach(r => r.classList.remove('active'));
+    el.classList.add('active');
+    const titles = {
+      bbbee:   'B-BBEE Affidavit',
+      profile: 'Company Profile',
+      coida:   'COIDA Cover Letter',
+      tender:  'Tender Cover Letter',
+      jv:      'JV Agreement',
+      good:    'Letter of Good Standing'
+    };
+    document.getElementById('gen-title').textContent = titles[type];
+    updatePreview();
+  }
+
+  /* ─── LIVE PREVIEW ─── */
+  function updatePreview() {
+    const name     = document.getElementById('f-name')?.value    || '';
+    const company  = document.getElementById('f-company')?.value || '';
+    const idNum    = document.getElementById('f-id')?.value      || '___________';
+    const turnover = document.getElementById('f-turnover')?.value || '';
+    const level    = document.getElementById('f-level')?.value   || '';
+    const date     = document.getElementById('f-date')?.value    || '';
+    const fmtDate  = date ? new Date(date).toLocaleDateString('en-ZA', { day:'numeric', month:'long', year:'numeric' }) : '';
+
+    document.getElementById('preview-box').textContent =
+`B-BBEE AFFIDAVIT
+════════════════════════════════════
+
+I, ${name} (ID: ${idNum}),
+the authorised representative of
+${company}, hereby declare that:
+
+1. The company is an Exempted Micro
+   Enterprise (EME) with annual turnover
+   not exceeding R${turnover}.
+
+2. The company qualifies for automatic
+   ${level.split('—')[0].trim()} B-BBEE recognition
+   in terms of the B-BBEE Act
+   (No. 53 of 2003).
+
+3. This declaration is made in good faith
+   and the information supplied is true
+   and correct.
+
+Signed: ___________________________
+
+Date: ${fmtDate}
+
+Commissioner of Oaths stamp below:
+`;
+  }
+
+  updatePreview();
+</script>
+</body>
+</html>

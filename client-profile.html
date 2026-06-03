@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11 SME OS — Client Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="shell">
+
+  <!-- ══════════════════════════════════
+       SIDEBAR
+       ══════════════════════════════════ -->
+  <div class="sidebar">
+    <div class="logo-area">
+      <div class="logo-name">11 SME SUPPORT</div>
+      <div class="logo-tag">START · COMPLY · OPERATE · GROW</div>
+    </div>
+    <div class="nav">
+      <div class="nav-item"><i class="ti ti-layout-dashboard"></i> Dashboard</div>
+      <div class="nav-section">Operations</div>
+      <div class="nav-item active"><i class="ti ti-users"></i> Clients</div>
+      <div class="nav-item"><i class="ti ti-briefcase"></i> Jobs</div>
+      <div class="nav-item"><i class="ti ti-file-text"></i> Documents</div>
+      <div class="nav-item"><i class="ti ti-refresh"></i> Retainers</div>
+      <div class="nav-section">Compliance</div>
+      <div class="nav-item"><i class="ti ti-calendar"></i> Calendar</div>
+      <div class="nav-item"><i class="ti ti-certificate"></i> Tenders</div>
+      <div class="nav-section">Admin</div>
+      <div class="nav-item"><i class="ti ti-chart-bar"></i> Reports</div>
+      <div class="nav-item"><i class="ti ti-settings"></i> Settings</div>
+    </div>
+    <div class="user-area">
+      <div class="user-av">RF</div>
+      <div>
+        <div class="user-name">Richard F.</div>
+        <div class="user-role">Admin</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       MAIN
+       ══════════════════════════════════ -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="page-title">Clients</div>
+      <div class="topbar-right">
+        <button class="btn"><i class="ti ti-bell"></i></button>
+        <button class="btn btn-gold"><i class="ti ti-plus"></i> New Client</button>
+      </div>
+    </div>
+
+    <!-- Page nav -->
+    <div class="page-nav">
+      <a href="job-detail.html" class="page-nav-item">Job Detail</a>
+      <a href="client-profile.html" class="page-nav-item active">Client Profile</a>
+      <a href="doc-generator.html" class="page-nav-item">Document Generator</a>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+
+      <!-- Hero -->
+      <div class="client-hero">
+        <div class="client-av">ZB</div>
+        <div>
+          <div class="client-name-text">Zulu Builders (Pty) Ltd</div>
+          <div class="client-sub">
+            Construction · Added 1 Jan 2026 ·
+            <span style="color:var(--gold); font-weight:500;">SCALE retainer</span>
+          </div>
+        </div>
+        <div style="margin-left:auto; display:flex; gap:8px;">
+          <button class="btn btn-sm"><i class="ti ti-edit"></i> Edit</button>
+          <button class="btn btn-sm btn-gold"><i class="ti ti-plus"></i> New Job</button>
+        </div>
+      </div>
+
+      <!-- Row 1: Contact + Retainer -->
+      <div class="grid-2">
+
+        <div class="card">
+          <div class="card-head"><div class="card-title">Contact Details</div></div>
+          <div class="card-body">
+            <div class="two-col">
+              <div><div class="lbl">Director</div><div class="val">Bongani Zulu</div></div>
+              <div><div class="lbl">WhatsApp</div><div class="val" style="color:#185FA5;">+27 71 234 5678</div></div>
+              <div><div class="lbl">Email</div><div class="val" style="color:#185FA5;">bongani@zulubuilders.co.za</div></div>
+              <div><div class="lbl">Source</div><div class="val">Referral</div></div>
+              <div><div class="lbl">Reg. Number</div><div class="val">2023/456789/07</div></div>
+              <div><div class="lbl">Total Spent</div><div class="val" style="font-weight:600;">R12,400</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div class="card-title">Retainer</div></div>
+          <div class="retainer-hero">
+            <div>
+              <div class="tier-big">SCALE</div>
+              <div class="tier-sub">Active — auto-renews 1 Jul 2026</div>
+              <div style="margin-top:14px; display:flex; gap:8px;">
+                <button class="btn btn-sm">Extend</button>
+                <button class="btn btn-sm btn-danger">Cancel</button>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div class="lbl">Monthly value</div>
+              <div style="font-size:22px; font-weight:500;">R1,800</div>
+              <div class="lbl" style="margin-top:10px;">Status</div>
+              <span class="pill pill-done" style="margin-top:4px;">
+                <span class="pill-dot"></span> Active
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Row 2: Vault + Job History -->
+      <div class="grid-2">
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Document Vault</div>
+            <button class="btn btn-sm"><i class="ti ti-upload"></i> Upload</button>
+          </div>
+          <div>
+            <div class="doc-row">
+              <div class="doc-name"><i class="ti ti-id" style="font-size:15px; color:var(--text-muted);"></i> ID Copy</div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="doc-ok">Received</span>
+                <button class="btn btn-sm"><i class="ti ti-download"></i></button>
+              </div>
+            </div>
+            <div class="doc-row">
+              <div class="doc-name"><i class="ti ti-building" style="font-size:15px; color:var(--text-muted);"></i> CIPC Certificate</div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="doc-ok">Received</span>
+                <button class="btn btn-sm"><i class="ti ti-download"></i></button>
+              </div>
+            </div>
+            <div class="doc-row">
+              <div class="doc-name"><i class="ti ti-certificate" style="font-size:15px; color:var(--text-muted);"></i> CIDB Certificate</div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="doc-ok">Received</span>
+                <button class="btn btn-sm"><i class="ti ti-download"></i></button>
+              </div>
+            </div>
+            <div class="doc-row">
+              <div class="doc-name"><i class="ti ti-file-unknown" style="font-size:15px; color:var(--text-muted);"></i> Tax Clearance PIN</div>
+              <span class="doc-miss">Missing</span>
+            </div>
+            <div class="doc-row">
+              <div class="doc-name"><i class="ti ti-file-unknown" style="font-size:15px; color:var(--text-muted);"></i> B-BBEE Affidavit</div>
+              <span class="doc-miss">Missing</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div class="card-title">Job History</div></div>
+          <div>
+            <div class="job-hist-row">
+              <div>
+                <div class="hist-title">CIDB Grading Application</div>
+                <div class="hist-date">Started 15 May 2026</div>
+              </div>
+              <span class="pill pill-prog"><span class="pill-dot"></span> In Progress</span>
+            </div>
+            <div class="job-hist-row">
+              <div>
+                <div class="hist-title">Pty Registration</div>
+                <div class="hist-date">Completed 2 Feb 2026</div>
+              </div>
+              <span class="pill pill-done"><span class="pill-dot"></span> Completed</span>
+            </div>
+            <div class="job-hist-row">
+              <div>
+                <div class="hist-title">CSD Registration</div>
+                <div class="hist-date">Completed 10 Feb 2026</div>
+              </div>
+              <span class="pill pill-done"><span class="pill-dot"></span> Completed</span>
+            </div>
+            <div class="job-hist-row">
+              <div>
+                <div class="hist-title">Tender Compliance Pack</div>
+                <div class="hist-date">Completed 1 Mar 2026</div>
+              </div>
+              <span class="pill pill-done"><span class="pill-dot"></span> Completed</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /shell -->
+
+<script src="app.js"></script>
+</body>
+</html>

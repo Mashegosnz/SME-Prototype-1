@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11 SME OS — Document Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="shell">
+
+  <!-- ══════════════════════════════════
+       SIDEBAR
+       ══════════════════════════════════ -->
+  <div class="sidebar">
+    <div class="logo-area">
+      <div class="logo-name">11 SME SUPPORT</div>
+      <div class="logo-tag">START · COMPLY · OPERATE · GROW</div>
+    </div>
+    <div class="nav">
+      <div class="nav-item"><i class="ti ti-layout-dashboard"></i> Dashboard</div>
+      <div class="nav-section">Operations</div>
+      <div class="nav-item"><i class="ti ti-users"></i> Clients</div>
+      <div class="nav-item"><i class="ti ti-briefcase"></i> Jobs</div>
+      <div class="nav-item active"><i class="ti ti-file-text"></i> Documents</div>
+      <div class="nav-item"><i class="ti ti-refresh"></i> Retainers</div>
+      <div class="nav-section">Compliance</div>
+      <div class="nav-item"><i class="ti ti-calendar"></i> Calendar</div>
+      <div class="nav-item"><i class="ti ti-certificate"></i> Tenders</div>
+      <div class="nav-section">Admin</div>
+      <div class="nav-item"><i class="ti ti-chart-bar"></i> Reports</div>
+      <div class="nav-item"><i class="ti ti-settings"></i> Settings</div>
+    </div>
+    <div class="user-area">
+      <div class="user-av">RF</div>
+      <div>
+        <div class="user-name">Richard F.</div>
+        <div class="user-role">Admin</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       MAIN
+       ══════════════════════════════════ -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="page-title">Document Generator</div>
+      <div class="topbar-right">
+        <button class="btn"><i class="ti ti-bell"></i></button>
+        <button class="btn btn-gold"><i class="ti ti-plus"></i> New Client</button>
+      </div>
+    </div>
+
+    <!-- Page nav -->
+    <div class="page-nav">
+      <a href="job-detail.html" class="page-nav-item">Job Detail</a>
+      <a href="client-profile.html" class="page-nav-item">Client Profile</a>
+      <a href="doc-generator.html" class="page-nav-item active">Document Generator</a>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+      <div class="docgen-layout">
+
+        <!-- Template list -->
+        <div class="card" style="align-self:start;">
+          <div class="card-head"><div class="card-title">Templates</div></div>
+          <div>
+            <div class="tmpl-row active" onclick="selectTemplate(this, 'bbbee')">
+              <div class="tmpl-icon"><i class="ti ti-file-certificate"></i></div>
+              <div><div class="tmpl-name">B-BBEE Affidavit</div><div class="tmpl-cat">Compliance</div></div>
+            </div>
+            <div class="tmpl-row" onclick="selectTemplate(this, 'profile')">
+              <div class="tmpl-icon"><i class="ti ti-building"></i></div>
+              <div><div class="tmpl-name">Company Profile</div><div class="tmpl-cat">Startup</div></div>
+            </div>
+            <div class="tmpl-row" onclick="selectTemplate(this, 'coida')">
+              <div class="tmpl-icon"><i class="ti ti-shield-check"></i></div>
+              <div><div class="tmpl-name">COIDA Cover Letter</div><div class="tmpl-cat">Compliance</div></div>
+            </div>
+            <div class="tmpl-row" onclick="selectTemplate(this, 'tender')">
+              <div class="tmpl-icon"><i class="ti ti-clipboard-list"></i></div>
+              <div><div class="tmpl-name">Tender Cover Letter</div><div class="tmpl-cat">Tenders</div></div>
+            </div>
+            <div class="tmpl-row" onclick="selectTemplate(this, 'jv')">
+              <div class="tmpl-icon"><i class="ti ti-users"></i></div>
+              <div><div class="tmpl-name">JV Agreement</div><div class="tmpl-cat">Tenders</div></div>
+            </div>
+            <div class="tmpl-row" onclick="selectTemplate(this, 'good')">
+              <div class="tmpl-icon"><i class="ti ti-star"></i></div>
+              <div><div class="tmpl-name">Letter of Good Standing</div><div class="tmpl-cat">Compliance</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form + preview -->
+        <div style="display:flex; flex-direction:column; gap:16px;">
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title" id="gen-title">B-BBEE Affidavit</div>
+                <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">
+                  Fill in the fields — PDF generates instantly
+                </div>
+              </div>
+              <select class="form-input" style="width:auto; font-size:12px; padding:5px 10px;">
+                <option>— or load existing client —</option>
+                <option>Zulu Builders (Pty) Ltd</option>
+                <option>Ndlovu Trading CC</option>
+                <option>Dlamini Consulting</option>
+              </select>
+            </div>
+            <div class="card-body">
+              <div class="form-grid">
+                <div class="form-field">
+                  <div class="form-label">Full Name (Director)</div>
+                  <input class="form-input" id="f-name" value="Siphamandla Ndlovu" oninput="updatePreview()" />
+                </div>
+                <div class="form-field">
+                  <div class="form-label">Company / CC Name</div>
+                  <input class="form-input" id="f-company" value="Ndlovu Trading CC" oninput="updatePreview()" />
+                </div>
+                <div class="form-field">
+                  <div class="form-label">ID Number</div>
+                  <input class="form-input" id="f-id" placeholder="8801015000000" oninput="updatePreview()" />
+                </div>
+                <div class="form-field">
+                  <div class="form-label">Annual Turnover (R)</div>
+                  <input class="form-input" id="f-turnover" value="4,800,000" oninput="updatePreview()" />
+                </div>
+                <div class="form-field">
+                  <div class="form-label">B-BBEE Level</div>
+                  <select class="form-input" id="f-level" onchange="updatePreview()">
+                    <option>Level 1 — EME (≤R10m)</option>
+                    <option>Level 2 — QSE (≤R50m)</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <div class="form-label">Date</div>
+                  <input class="form-input" type="date" id="f-date" value="2026-06-01" oninput="updatePreview()" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Document Preview</div>
+              <span style="font-size:11px; color:var(--text-muted);">Live merge</span>
+            </div>
+            <div class="card-body">
+              <div class="preview-box" id="preview-box"></div>
+              <div class="gen-actions">
+                <button class="btn btn-gold"><i class="ti ti-file-download"></i> Generate PDF</button>
+                <button class="btn"><i class="ti ti-device-floppy"></i> Save to Vault</button>
+                <button class="btn"><i class="ti ti-send"></i> Send to Client</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /shell -->
+
+<script src="app.js"></script>
+</body>
+</html>

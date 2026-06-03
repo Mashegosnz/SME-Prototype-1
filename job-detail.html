@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11 SME OS — Job Detail</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="shell">
+
+  <!-- ══════════════════════════════════
+       SIDEBAR
+       ══════════════════════════════════ -->
+  <div class="sidebar">
+    <div class="logo-area">
+      <div class="logo-name">11 SME SUPPORT</div>
+      <div class="logo-tag">START · COMPLY · OPERATE · GROW</div>
+    </div>
+    <div class="nav">
+      <div class="nav-item"><i class="ti ti-layout-dashboard"></i> Dashboard</div>
+      <div class="nav-section">Operations</div>
+      <div class="nav-item"><i class="ti ti-users"></i> Clients</div>
+      <div class="nav-item active"><i class="ti ti-briefcase"></i> Jobs</div>
+      <div class="nav-item"><i class="ti ti-file-text"></i> Documents</div>
+      <div class="nav-item"><i class="ti ti-refresh"></i> Retainers</div>
+      <div class="nav-section">Compliance</div>
+      <div class="nav-item"><i class="ti ti-calendar"></i> Calendar</div>
+      <div class="nav-item"><i class="ti ti-certificate"></i> Tenders</div>
+      <div class="nav-section">Admin</div>
+      <div class="nav-item"><i class="ti ti-chart-bar"></i> Reports</div>
+      <div class="nav-item"><i class="ti ti-settings"></i> Settings</div>
+    </div>
+    <div class="user-area">
+      <div class="user-av">RF</div>
+      <div>
+        <div class="user-name">Richard F.</div>
+        <div class="user-role">Admin</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       MAIN
+       ══════════════════════════════════ -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="page-title">Jobs</div>
+      <div class="topbar-right">
+        <button class="btn"><i class="ti ti-bell"></i></button>
+        <button class="btn btn-gold"><i class="ti ti-plus"></i> New Client</button>
+      </div>
+    </div>
+
+    <!-- Page nav -->
+    <div class="page-nav">
+      <a href="job-detail.html" class="page-nav-item active">Job Detail</a>
+      <a href="client-profile.html" class="page-nav-item">Client Profile</a>
+      <a href="doc-generator.html" class="page-nav-item">Document Generator</a>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+
+      <div class="back-link" onclick="history.back()">
+        <i class="ti ti-arrow-left"></i> Back to Jobs
+      </div>
+
+      <div class="job-hero">
+        <div>
+          <div class="job-title-text">Pty Registration</div>
+          <div class="job-meta">
+            <span><i class="ti ti-user"></i> Ndlovu Trading CC</span>
+            <span><i class="ti ti-calendar"></i> Due: 10 Jun 2026</span>
+            <span><i class="ti ti-user-circle"></i> Lerato M.</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-sm"><i class="ti ti-edit"></i> Edit</button>
+          <button class="btn btn-sm btn-gold"><i class="ti ti-check"></i> Mark Complete</button>
+        </div>
+      </div>
+
+      <div class="job-layout">
+
+        <!-- LEFT: steps + notes -->
+        <div style="display:flex; flex-direction:column; gap:16px;">
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Job Steps</div>
+              <div style="font-size:12px; color:var(--text-muted);" id="step-counter"></div>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="steps-list" id="steps-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div class="card-title">Internal Notes</div></div>
+            <div class="card-body">
+              <div class="notes-area">
+                <textarea>Client provided all docs. Waiting on CIPC name reservation confirmation — ref #NR20260529.</textarea>
+              </div>
+              <div style="text-align:right; margin-top:10px;">
+                <button class="btn btn-sm btn-gold">
+                  <i class="ti ti-device-floppy"></i> Save Notes
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT: client info + WA + docs -->
+        <div style="display:flex; flex-direction:column; gap:16px;">
+
+          <div class="card">
+            <div class="card-head"><div class="card-title">Client Info</div></div>
+            <div class="card-body">
+              <div class="two-col">
+                <div><div class="lbl">Company</div><div class="val">Ndlovu Trading CC</div></div>
+                <div><div class="lbl">Contact</div><div class="val">Siphamandla Ndlovu</div></div>
+                <div><div class="lbl">WhatsApp</div><div class="val" style="color:#185FA5;">+27 82 345 6789</div></div>
+                <div><div class="lbl">Source</div><div class="val">Walk-in</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div class="card-title">WhatsApp Update</div></div>
+            <div class="card-body">
+              <div class="wa-msg">
+                "Hi Siphamandla, your Pty registration is in progress — we've submitted to CIPC
+                and are awaiting confirmation. We'll update you within 3–5 business days. — 11 SME Support"
+              </div>
+              <button class="wa-btn" onclick="copyWA()">
+                <i class="ti ti-brand-whatsapp" style="font-size:16px;"></i>
+                <span id="wa-label">Copy Message to Clipboard</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Documents</div>
+              <button class="btn btn-sm"><i class="ti ti-upload"></i> Upload</button>
+            </div>
+            <div>
+              <div class="doc-row">
+                <div class="doc-name"><i class="ti ti-id" style="font-size:15px; color:var(--text-muted);"></i> ID Copy</div>
+                <span class="doc-ok">Received</span>
+              </div>
+              <div class="doc-row">
+                <div class="doc-name"><i class="ti ti-home" style="font-size:15px; color:var(--text-muted);"></i> Proof of Address</div>
+                <span class="doc-ok">Received</span>
+              </div>
+              <div class="doc-row">
+                <div class="doc-name"><i class="ti ti-file-unknown" style="font-size:15px; color:var(--text-muted);"></i> Name Preferences</div>
+                <span class="doc-miss">Missing</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /shell -->
+
+<script src="app.js"></script>
+</body>
+</html>
